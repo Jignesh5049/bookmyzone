@@ -1,89 +1,22 @@
+import Link from "next/link";
 import {
   AnimatedArrowDown,
-  AnimatedArrowRight,
   AnimatedCalendarIcon,
 } from "./AnimatedIcons";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { FadeReveal, TextReveal } from "./MotionPrimitives";
-
-const HERO_BG_STYLE = {
-  backgroundImage:
-    "linear-gradient(180deg, rgb(248, 250, 252) 0%, rgb(255, 255, 255) 55%, rgb(255, 255, 255) 100%)",
-};
-
-const CHECKERBOARD_TILES: ReadonlyArray<{
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}> = [
-  { left: -900, top: 0, width: 150, height: 150 },
-  { left: -900, top: 300, width: 150, height: 150 },
-  { left: -750, top: 150, width: 150, height: 150 },
-  { left: -750, top: 450, width: 150, height: 120 },
-  { left: -600, top: 0, width: 150, height: 150 },
-  { left: -600, top: 300, width: 150, height: 150 },
-  { left: -450, top: 150, width: 150, height: 150 },
-  { left: -450, top: 450, width: 150, height: 120 },
-  { left: -300, top: 0, width: 150, height: 150 },
-  { left: -300, top: 300, width: 150, height: 150 },
-  { left: -150, top: 150, width: 150, height: 150 },
-  { left: -150, top: 450, width: 150, height: 120 },
-  { left: 0, top: 0, width: 150, height: 150 },
-  { left: 300, top: 0, width: 150, height: 150 },
-  { left: 600, top: 0, width: 150, height: 150 },
-  { left: 900, top: 0, width: 150, height: 150 },
-  { left: 1050, top: 0, width: 150, height: 150 },
-  { left: 150, top: 150, width: 150, height: 150 },
-  { left: 450, top: 150, width: 150, height: 150 },
-  { left: 750, top: 150, width: 150, height: 150 },
-  { left: 1200, top: 150, width: 80, height: 150 },
-  { left: 0, top: 300, width: 150, height: 150 },
-  { left: 300, top: 300, width: 150, height: 150 },
-  { left: 600, top: 300, width: 150, height: 150 },
-  { left: 1050, top: 300, width: 150, height: 150 },
-  { left: 150, top: 450, width: 150, height: 120 },
-  { left: 450, top: 450, width: 150, height: 120 },
-  { left: 1200, top: 450, width: 80, height: 120 },
-  { left: 1280, top: 150, width: 70, height: 150 },
-  { left: 1280, top: 450, width: 70, height: 120 },
-  { left: 1350, top: 0, width: 150, height: 150 },
-  { left: 1350, top: 300, width: 150, height: 150 },
-  { left: 1500, top: 150, width: 150, height: 150 },
-  { left: 1500, top: 450, width: 150, height: 120 },
-  { left: 1650, top: 0, width: 150, height: 150 },
-  { left: 1650, top: 300, width: 150, height: 150 },
-  { left: 1800, top: 150, width: 150, height: 150 },
-  { left: 1800, top: 450, width: 150, height: 120 },
-  { left: 1950, top: 0, width: 150, height: 150 },
-  { left: 1950, top: 300, width: 150, height: 150 },
-  { left: 2100, top: 150, width: 150, height: 150 },
-  { left: 2100, top: 450, width: 150, height: 120 },
-];
+import {
+  HERO_SECTION_BG_STYLE,
+  HeroPixelBackground,
+} from "./HeroPixelBackground";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden" style={HERO_BG_STYLE}>
-      {/* Signature Hero checkerboard pixel background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-      >
-        <div className="relative left-1/2 -translate-x-1/2 w-[1280px] h-full">
-          {CHECKERBOARD_TILES.map((tile, idx) => (
-            <div
-              key={idx}
-              className="absolute bg-[rgba(50,254,138,0.08)]"
-              style={{
-                left: `${tile.left}px`,
-                top: `${tile.top}px`,
-                width: `${tile.width}px`,
-                height: `${tile.height}px`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
+    <section
+      className="relative overflow-hidden"
+      style={HERO_SECTION_BG_STYLE}
+    >
+      <HeroPixelBackground />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
         <div className="max-w-[820px] mx-auto text-center">
@@ -117,14 +50,13 @@ export function HeroSection() {
 
           <FadeReveal immediate delay={0.3} yOffset={14}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <a
-                href="#assessment"
+              <Link
+                href="/pricing"
                 className="group w-full sm:w-auto h-12 px-6 rounded-lg bg-[#008744] hover:bg-[#007339] active:scale-[0.98] border border-[var(--border-accent)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] inline-flex items-center justify-center gap-2 text-white font-semibold text-[14px] leading-5 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
               >
                 <AnimatedCalendarIcon className="size-4" />
                 <span>Schedule a Demo</span>
-                <AnimatedArrowRight className="size-3.5" />
-              </a>
+              </Link>
 
               <a
                 href="#product"

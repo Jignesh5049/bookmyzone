@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   AnimatedGamepadIcon,
   AnimatedHeadsetIcon,
@@ -24,7 +25,7 @@ const VENUE_CARDS: ReadonlyArray<VenueCard> = [
     imageLabel: "Gaming Cafe Floor Photo",
     imageSrc: "/images/venue-gaming-cafe.jpg",
     imageAlt:
-      "Minimalist esports PC cafe row with high-refresh monitors and emerald under-desk lighting",
+      "Minimalist esports PC cafe row with high-refresh monitors and warm architectural track lighting",
     dimensions: "1200 × 750 px",
     Icon: AnimatedGamepadIcon,
   },
@@ -52,23 +53,36 @@ const VENUE_CARDS: ReadonlyArray<VenueCard> = [
   },
 ];
 
-export function VenuesShowcaseSection() {
+interface VenuesShowcaseSectionProps {
+  showExploreLink?: boolean;
+}
+
+export function VenuesShowcaseSection({
+  showExploreLink = true,
+}: VenuesShowcaseSectionProps) {
   return (
     <section
       id="venues"
       className="scroll-mt-[72px] lg:scroll-mt-20 bg-white"
     >
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
-        <div className="max-w-[640px] mb-12">
-          <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-            02 — SUPPORTED FORMATS
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div className="max-w-[640px]">
+            <TextReveal
+              as="h2"
+              text="One system across gaming and sports spaces."
+              className="font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#0f172a]"
+            />
+          </div>
 
-          <TextReveal
-            as="h2"
-            text="One system across gaming and sports spaces."
-            className="font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#0f172a]"
-          />
+          {showExploreLink && (
+            <Link
+              href="/venues"
+              className="group inline-flex items-center gap-2 font-sans font-semibold text-[14px] leading-5 text-[#008744] hover:text-[#007339] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008744]"
+            >
+              <span>Explore all venue formats</span>
+            </Link>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

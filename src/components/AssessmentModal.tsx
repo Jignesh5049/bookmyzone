@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Building2, Layers, Mail, MapPin, Video, X } from "lucide-react";
 import { motion } from "motion/react";
 import { EASE_EXPO_OUT, EASE_QUINT_OUT } from "@/lib/motion";
-import { AnimatedArrowRight, AnimatedCheckIcon } from "./AnimatedIcons";
+import { AnimatedCheckIcon } from "./AnimatedIcons";
 import { BrandName } from "./BrandName";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
@@ -227,7 +227,6 @@ export function AssessmentModal({
                 }`}
               >
                 <span>Confirm Request</span>
-                <AnimatedArrowRight className="size-4" />
               </button>
             </form>
           )}

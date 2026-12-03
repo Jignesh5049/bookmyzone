@@ -4,7 +4,6 @@ import { useState } from "react";
 import { HelpCircle, MapPin, Video } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import {
-  AnimatedArrowRight,
   AnimatedCalendarIcon,
   AnimatedCheckIcon,
 } from "./AnimatedIcons";
@@ -70,10 +69,6 @@ export function AssessmentAndFaqSection() {
         className="scroll-mt-[72px] lg:scroll-mt-20 max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24"
       >
         <div className="max-w-[680px] mx-auto text-center mb-12">
-          <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-            05 — GET STARTED
-          </p>
-
           <TextReveal
             as="h2"
             text="Ready to see BookMyZone live?"
@@ -129,7 +124,6 @@ export function AssessmentAndFaqSection() {
                 >
                   <AnimatedCalendarIcon className="size-4" />
                   <span>Book In-Person Tour</span>
-                  <AnimatedArrowRight className="size-3.5" />
                 </button>
               </div>
             </article>
@@ -177,7 +171,6 @@ export function AssessmentAndFaqSection() {
                 >
                   <Video className="size-4 shrink-0" aria-hidden="true" />
                   <span>Schedule Demo Call</span>
-                  <AnimatedArrowRight className="size-3.5" />
                 </button>
               </div>
             </article>

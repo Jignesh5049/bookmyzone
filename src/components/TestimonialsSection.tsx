@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_EXPO_OUT, SPRING_PILL } from "@/lib/motion";
-import { AnimatedArrowLeft, AnimatedArrowRight } from "./AnimatedIcons";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { TextReveal } from "./MotionPrimitives";
 
@@ -31,7 +31,7 @@ const TESTIMONIALS: ReadonlyArray<Testimonial> = [
     role: "General Manager, CyberVault Game Zone",
     imageLabel: "CyberVault Venue Photo",
     imageSrc: "/images/story-cybervault.jpg",
-    imageAlt: "CyberVault modern esports lounge with matte-black gaming stations and emerald cove lighting",
+    imageAlt: "CyberVault modern esports lounge with matte-black gaming stations and warm architectural cove lighting",
   },
   {
     id: "apex",
@@ -59,7 +59,13 @@ const TESTIMONIALS: ReadonlyArray<Testimonial> = [
   },
 ];
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  showAllLink?: boolean;
+}
+
+export function TestimonialsSection({
+  showAllLink = true,
+}: TestimonialsSectionProps) {
   const [activeId, setActiveId] = useState<string>(TESTIMONIALS[0].id);
   const activeIdx = Math.max(
     0,
@@ -81,9 +87,6 @@ export function TestimonialsSection() {
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-              04 — OPERATOR STORIES
-            </p>
             <TextReveal
               as="h2"
               text="Trusted by operators"
@@ -137,7 +140,7 @@ export function TestimonialsSection() {
                 aria-label="Previous customer story"
                 className="group size-9 rounded-lg border border-[var(--border-subtle)] bg-white hover:bg-[#f8fafc] hover:border-[var(--border-strong)] flex items-center justify-center text-[#334155] cursor-pointer active:scale-[0.96] transition-colors duration-150"
               >
-                <AnimatedArrowLeft className="size-4" />
+                <ChevronLeft className="size-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -145,7 +148,7 @@ export function TestimonialsSection() {
                 aria-label="Next customer story"
                 className="group size-9 rounded-lg border border-[var(--border-subtle)] bg-white hover:bg-[#f8fafc] hover:border-[var(--border-strong)] flex items-center justify-center text-[#334155] cursor-pointer active:scale-[0.96] transition-colors duration-150"
               >
-                <AnimatedArrowRight className="size-4" />
+                <ChevronRight className="size-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -202,6 +205,17 @@ export function TestimonialsSection() {
             </AnimatePresence>
           </div>
         </article>
+
+        {showAllLink && (
+          <div className="mt-6 flex justify-end">
+            <Link
+              href="/stories"
+              className="group inline-flex items-center gap-2 font-sans font-semibold text-[14px] leading-5 text-[#008744] hover:text-[#007339] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008744]"
+            >
+              <span>Read full case studies</span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

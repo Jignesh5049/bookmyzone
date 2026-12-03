@@ -28,9 +28,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Online · Loyalty",
     state: "active",
     timer: "01:42:18",
-    revenue: 24,
+    revenue: 240,
     defaultChannel: "Online · Loyalty",
-    defaultRevenue: 24,
+    defaultRevenue: 240,
   },
   {
     id: "PC-02",
@@ -38,9 +38,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Walk-in · Guest",
     state: "warning",
     timer: "00:04:51",
-    revenue: 16,
+    revenue: 160,
     defaultChannel: "Walk-in · Guest",
-    defaultRevenue: 16,
+    defaultRevenue: 160,
   },
   {
     id: "VR-01",
@@ -50,7 +50,7 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     timer: "Paused · Service",
     revenue: 0,
     defaultChannel: "Online · Guest",
-    defaultRevenue: 32,
+    defaultRevenue: 320,
   },
   {
     id: "PS5-01",
@@ -58,9 +58,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Walk-in · Loyalty",
     state: "active",
     timer: "02:15:04",
-    revenue: 28,
+    revenue: 280,
     defaultChannel: "Walk-in · Loyalty",
-    defaultRevenue: 28,
+    defaultRevenue: 280,
   },
   {
     id: "POOL-01",
@@ -68,9 +68,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Online · Member",
     state: "active",
     timer: "00:54:12",
-    revenue: 18,
+    revenue: 180,
     defaultChannel: "Online · Member",
-    defaultRevenue: 18,
+    defaultRevenue: 180,
   },
   {
     id: "POOL-02",
@@ -78,9 +78,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Walk-in · Guest",
     state: "active",
     timer: "01:12:00",
-    revenue: 22,
+    revenue: 220,
     defaultChannel: "Walk-in · Guest",
-    defaultRevenue: 22,
+    defaultRevenue: 220,
   },
   {
     id: "TURF-A",
@@ -88,9 +88,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Online · Squad",
     state: "active",
     timer: "01:30:00",
-    revenue: 65,
+    revenue: 1200,
     defaultChannel: "Online · Squad",
-    defaultRevenue: 65,
+    defaultRevenue: 1200,
   },
   {
     id: "TURF-B",
@@ -100,7 +100,7 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     timer: "Paused · Turf care",
     revenue: 0,
     defaultChannel: "Online · Squad",
-    defaultRevenue: 60,
+    defaultRevenue: 1100,
   },
   {
     id: "VIP-01",
@@ -108,9 +108,9 @@ const INITIAL_UNITS: ReadonlyArray<VenueUnit> = [
     channel: "Online · Loyalty",
     state: "active",
     timer: "03:10:00",
-    revenue: 48,
+    revenue: 480,
     defaultChannel: "Online · Loyalty",
-    defaultRevenue: 48,
+    defaultRevenue: 480,
   },
 ];
 
@@ -192,7 +192,7 @@ export function OperatorCockpitPreview({
           ...unit,
           state: "active",
           timer: addThirtyMinutes(unit.timer),
-          revenue: unit.revenue + 10,
+          revenue: unit.revenue + 100,
         };
       })
     );
@@ -311,7 +311,9 @@ export function OperatorCockpitPreview({
                 >
                   {unit.timer}
                 </span>
-                <span className="text-[#94a3b8] shrink-0">${unit.revenue}</span>
+                <span className="text-[#94a3b8] shrink-0">
+                  ₹{unit.revenue.toLocaleString("en-IN")}
+                </span>
               </div>
             </button>
           );
@@ -322,14 +324,14 @@ export function OperatorCockpitPreview({
       <div className="h-14 px-4 border-t border-[var(--border-dark-subtle)] bg-[#0b1120] flex items-center justify-between gap-2.5 text-[12px] leading-4 tabular-nums shrink-0 overflow-hidden">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-[#e2e8f0] font-medium truncate">
-            {selectedUnit.id} · ${selectedUnit.revenue}
+            {selectedUnit.id} · ₹{selectedUnit.revenue.toLocaleString("en-IN")}
           </span>
 
           <button
             type="button"
             disabled={selectedUnit.state === "maintenance"}
             onClick={() => extendSession(selectedUnit.id)}
-            title="Extend session by 30 minutes (+$10)"
+            title="Extend session by 30 minutes (+₹100)"
             className={`w-[66px] sm:w-[72px] h-8 shrink-0 rounded-lg text-[12px] leading-4 font-medium border inline-flex items-center justify-center gap-1 whitespace-nowrap transition-[color,background-color,border-color,opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               selectedUnit.state === "maintenance"
                 ? "bg-white/5 border-white/10 text-[#64748b] opacity-50 cursor-not-allowed"
@@ -366,7 +368,7 @@ export function OperatorCockpitPreview({
           {activeCount} active · {maintenanceCount} hold ·{" "}
           <AnimatedCounter
             value={liveRevenue}
-            prefix="$"
+            prefix="₹"
             className="text-white font-semibold"
           />{" "}
           live

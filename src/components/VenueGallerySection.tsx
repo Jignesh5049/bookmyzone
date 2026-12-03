@@ -40,10 +40,6 @@ export function VenueGallerySection() {
     <section className="bg-[#f8fafc]">
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
         <div className="max-w-[620px] mb-10">
-          <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-            03 — ON THE FLOOR
-          </p>
-
           <TextReveal
             as="h2"
             text="Designed for busy venue floors"

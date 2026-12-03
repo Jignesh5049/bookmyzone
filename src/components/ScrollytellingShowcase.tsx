@@ -249,41 +249,41 @@ function BookingsScene() {
 
 const REVENUE_DATA = {
   today: {
-    total: 1480,
+    total: 24800,
     occupancy: 84,
-    avgTicket: 28.5,
+    avgTicket: 480,
     bars: [
-      { label: "12p", ratio: 0.36, revenue: "$135", load: "36%" },
-      { label: "2p", ratio: 0.48, revenue: "$175", load: "48%" },
-      { label: "4p", ratio: 0.62, revenue: "$210", load: "62%" },
-      { label: "6p", ratio: 0.88, revenue: "$280", load: "88%" },
-      { label: "8p", ratio: 1.0, revenue: "$320", load: "96%" },
-      { label: "10p", ratio: 0.92, revenue: "$240", load: "92%" },
-      { label: "12a", ratio: 0.58, revenue: "$120", load: "58%" },
+      { label: "12p", ratio: 0.36, revenue: "₹2,200", load: "36%" },
+      { label: "2p", ratio: 0.48, revenue: "₹2,900", load: "48%" },
+      { label: "4p", ratio: 0.62, revenue: "₹3,500", load: "62%" },
+      { label: "6p", ratio: 0.88, revenue: "₹4,700", load: "88%" },
+      { label: "8p", ratio: 1.0, revenue: "₹5,400", load: "96%" },
+      { label: "10p", ratio: 0.92, revenue: "₹4,100", load: "92%" },
+      { label: "12a", ratio: 0.58, revenue: "₹2,000", load: "58%" },
     ],
     zones: [
-      { name: "Gaming Bays", value: "$740" },
-      { name: "Pool Tables", value: "$310" },
-      { name: "Box Cricket", value: "$430" },
+      { name: "Gaming Bays", value: "₹12,400" },
+      { name: "Pool Tables", value: "₹5,200" },
+      { name: "Box Cricket", value: "₹7,200" },
     ],
   },
   week: {
-    total: 9840,
+    total: 168400,
     occupancy: 79,
-    avgTicket: 31.2,
+    avgTicket: 520,
     bars: [
-      { label: "Mon", ratio: 0.52, revenue: "$960", load: "52%" },
-      { label: "Tue", ratio: 0.58, revenue: "$1,040", load: "58%" },
-      { label: "Wed", ratio: 0.68, revenue: "$1,210", load: "68%" },
-      { label: "Thu", ratio: 0.74, revenue: "$1,320", load: "74%" },
-      { label: "Fri", ratio: 0.95, revenue: "$1,790", load: "95%" },
-      { label: "Sat", ratio: 1.0, revenue: "$1,880", load: "98%" },
-      { label: "Sun", ratio: 0.9, revenue: "$1,640", load: "90%" },
+      { label: "Mon", ratio: 0.52, revenue: "₹16,400", load: "52%" },
+      { label: "Tue", ratio: 0.58, revenue: "₹17,800", load: "58%" },
+      { label: "Wed", ratio: 0.68, revenue: "₹20,600", load: "68%" },
+      { label: "Thu", ratio: 0.74, revenue: "₹22,500", load: "74%" },
+      { label: "Fri", ratio: 0.95, revenue: "₹30,600", load: "95%" },
+      { label: "Sat", ratio: 1.0, revenue: "₹32,400", load: "98%" },
+      { label: "Sun", ratio: 0.9, revenue: "₹28,100", load: "90%" },
     ],
     zones: [
-      { name: "Gaming Bays", value: "$4,820" },
-      { name: "Pool Tables", value: "$2,110" },
-      { name: "Box Cricket", value: "$2,910" },
+      { name: "Gaming Bays", value: "₹82,400" },
+      { name: "Pool Tables", value: "₹36,200" },
+      { name: "Box Cricket", value: "₹49,800" },
     ],
   },
 } as const;
@@ -345,7 +345,7 @@ function RevenueScene({ isActive }: { isActive: boolean }) {
               Gross revenue
             </span>
             <span className="font-display font-semibold text-[18px] leading-6 text-white">
-              <AnimatedCounter value={dataset.total} prefix="$" />
+              <AnimatedCounter value={dataset.total} prefix="₹" />
             </span>
           </div>
           <div className="h-[74px] rounded-lg border border-white/10 bg-[#111c30] p-3 flex flex-col justify-between">
@@ -363,8 +363,7 @@ function RevenueScene({ isActive }: { isActive: boolean }) {
             <span className="font-display font-semibold text-[18px] leading-6 text-white">
               <AnimatedCounter
                 value={dataset.avgTicket}
-                prefix="$"
-                decimals={2}
+                prefix="₹"
               />
             </span>
           </div>
@@ -458,7 +457,7 @@ const LOYALTY_MEMBERS: ReadonlyArray<LoyaltyMember> = [
     tier: "Gold Tier",
     visits: 28,
     points: 1240,
-    wallet: "$64.00",
+    wallet: "₹1,250",
     progress: 0.82,
     favorite: "RTX PC Row · Fri 8 PM",
   },
@@ -468,7 +467,7 @@ const LOYALTY_MEMBERS: ReadonlyArray<LoyaltyMember> = [
     tier: "VIP Squad",
     visits: 41,
     points: 2150,
-    wallet: "$118.00",
+    wallet: "₹2,400",
     progress: 0.94,
     favorite: "Box Cricket Turf-A",
   },
@@ -478,7 +477,7 @@ const LOYALTY_MEMBERS: ReadonlyArray<LoyaltyMember> = [
     tier: "Silver Tier",
     visits: 12,
     points: 680,
-    wallet: "$25.00",
+    wallet: "₹650",
     progress: 0.56,
     favorite: "Pool Table 01 · Snooker",
   },
@@ -693,10 +692,6 @@ export function ScrollytellingShowcase() {
     >
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
         <div className="max-w-[640px] mb-10 lg:mb-14">
-          <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-            01 — PRODUCT WALKTHROUGH
-          </p>
-
           <TextReveal
             as="h2"
             text="Follow one shift from open to close."
@@ -741,8 +736,11 @@ export function ScrollytellingShowcase() {
 
           <div className="h-[132px] sm:h-[112px] border-l-2 border-[#008744] pl-4 flex flex-col justify-center overflow-hidden [contain:layout_style]">
             <div className="flex items-center gap-2.5 mb-1.5">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#008744] tabular-nums shrink-0">
-                {activeChapter.step} —
+              <span className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[#008744] shrink-0">
+                {activeChapter.shortLabel}
+              </span>
+              <span aria-hidden="true" className="text-[#cbd5e1]">
+                ·
               </span>
               <h3 className="font-display font-semibold text-[18px] leading-6 text-[#0f172a] truncate">
                 {activeChapter.title}
@@ -784,8 +782,8 @@ export function ScrollytellingShowcase() {
                         className="size-4 text-[#008744] shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#008744] tabular-nums">
-                        {chapter.step} / 04
+                      <span className="font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#008744]">
+                        {chapter.shortLabel}
                       </span>
                     </div>
 
@@ -845,7 +843,7 @@ export function ScrollytellingShowcase() {
                           aria-hidden="true"
                         />
                         <span className="relative z-10">
-                          {chapter.step} · {chapter.shortLabel}
+                          {chapter.shortLabel}
                         </span>
                       </button>
                     );
