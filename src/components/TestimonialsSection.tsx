@@ -1,81 +1,207 @@
-import type { ReactNode } from "react";
-import { BrandName } from "./BrandName";
+"use client";
+
+import { useState } from "react";
+import { Quote } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE_EXPO_OUT, SPRING_PILL } from "@/lib/motion";
+import { AnimatedArrowLeft, AnimatedArrowRight } from "./AnimatedIcons";
+import { ImagePlaceholder } from "./ImagePlaceholder";
+import { TextReveal } from "./MotionPrimitives";
 
 interface Testimonial {
-  quote: ReactNode;
+  id: string;
+  tabLabel: string;
+  quote: string;
   initials: string;
   name: string;
   role: string;
+  imageLabel: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 const TESTIMONIALS: ReadonlyArray<Testimonial> = [
   {
-    quote: (
-      <>
-        “With <BrandName /> from The Velnix, our Friday walk-ins and online
-        reservations run on one calendar. Our loyalty program and customer
-        profiles turned occasional players into weekly regulars.”
-      </>
-    ),
+    id: "cybervault",
+    tabLabel: "CyberVault",
+    quote:
+      "Friday walk-ins and online reservations finally run on one shared calendar. Automatic loyalty points turned casual weekend visitors into regular weekly squads.",
     initials: "MR",
     name: "Marcus Ray",
     role: "General Manager, CyberVault Game Zone",
+    imageLabel: "CyberVault Venue Photo",
+    imageSrc: "/images/story-cybervault.jpg",
+    imageAlt: "CyberVault modern esports lounge with matte-black gaming stations and emerald cove lighting",
   },
   {
+    id: "apex",
+    tabLabel: "Apex Arena",
     quote:
-      "“We run gaming PCs alongside pool tables and two box cricket turfs. Having maintenance holds, shift revenue analytics, and repeat guest credits in one SaaS saved hours every day.”",
+      "We run gaming PCs alongside pool tables and two box cricket turfs. Having maintenance holds and shift revenue in one place saved hours every night.",
     initials: "KL",
     name: "Karin Lindqvist",
     role: "Co-Founder, Apex Arena & Sports Club",
+    imageLabel: "Apex Arena Venue Photo",
+    imageSrc: "/images/story-apex-arena.jpg",
+    imageAlt: "Apex Arena indoor box cricket turf pitch with black steel framing and spectator lounge",
   },
   {
+    id: "metro",
+    tabLabel: "Metro Play",
     quote:
-      "“The Velnix built the workflows around how venues actually operate—walk-in desk speed, prepaid online slots, customer history, and clear financial reporting without messy spreadsheets.”",
+      "Front-desk check-in takes seconds even during peak evening rush. We see exact zone revenue and repeat guest visits without touching a spreadsheet.",
     initials: "DT",
     name: "David Tremblay",
     role: "Operations Director, Metro Play & Sports",
+    imageLabel: "Metro Play Venue Photo",
+    imageSrc: "/images/story-metro-play.jpg",
+    imageAlt: "Metro Play urban multi-format game lounge with timber slats, console booths, and billiards area",
   },
 ];
 
 export function TestimonialsSection() {
+  const [activeId, setActiveId] = useState<string>(TESTIMONIALS[0].id);
+  const activeIdx = Math.max(
+    0,
+    TESTIMONIALS.findIndex((item) => item.id === activeId)
+  );
+  const active = TESTIMONIALS[activeIdx];
+
+  const stepStory = (delta: number) => {
+    const nextIdx =
+      (activeIdx + delta + TESTIMONIALS.length) % TESTIMONIALS.length;
+    setActiveId(TESTIMONIALS[nextIdx].id);
+  };
+
   return (
     <section
-      id="customers"
-      className="scroll-mt-[72px] lg:scroll-mt-20 bg-white border-b border-[#e2e8f0]"
+      id="stories"
+      className="scroll-mt-[72px] lg:scroll-mt-20 bg-white"
     >
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
-        <div className="mb-12">
-          <h2 className="font-display font-semibold text-[26px] sm:text-[30px] lg:text-[32px] leading-[1.2] tracking-[-0.02em] text-[#0f172a]">
-            Built for disciplined venue owners
-          </h2>
-        </div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
+              04 — OPERATOR STORIES
+            </p>
+            <TextReveal
+              as="h2"
+              text="Trusted by operators"
+              className="font-display font-semibold text-[28px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-[#0f172a] mb-2"
+            />
+            <p className="font-sans text-[15px] leading-6 text-[#475569]">
+              One story at a time—select a venue to read how they run daily
+              operations.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((item) => (
-            <article
-              key={item.name}
-              className="bg-[#f8fafc] border border-[#e2e8f0] p-6 sm:p-8 flex flex-col justify-between h-full"
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Customer stories"
             >
-              <blockquote className="font-normal text-[14px] leading-6 text-[#334155] tabular-nums mb-6">
-                {item.quote}
-              </blockquote>
+              {TESTIMONIALS.map((item) => {
+                const selected = item.id === active.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveId(item.id)}
+                    className={`relative h-9 px-3.5 rounded-lg border text-[13px] leading-4 font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                      selected
+                        ? "border-transparent text-[#008744]"
+                        : "bg-white border-[var(--border-subtle)] text-[#475569] hover:text-[#0f172a] hover:border-[var(--border-strong)]"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="testimonial-tab-pill"
+                        transition={SPRING_PILL}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-lg bg-[#ecfdf5] border border-[var(--border-accent)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.tabLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="border-t border-[#e2e8f0] pt-4 flex items-center gap-3">
-                <div className="size-10 bg-[#d1fae5] flex items-center justify-center shrink-0 font-display font-semibold text-[14px] leading-5 text-[#008744]">
-                  {item.initials}
-                </div>
-                <div>
-                  <div className="font-semibold text-[14px] leading-5 text-[#0f172a]">
-                    {item.name}
-                  </div>
-                  <div className="font-normal text-[12px] leading-4 text-[#64748b]">
-                    {item.role}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+            <div className="flex items-center gap-1.5 pl-1">
+              <button
+                type="button"
+                onClick={() => stepStory(-1)}
+                aria-label="Previous customer story"
+                className="group size-9 rounded-lg border border-[var(--border-subtle)] bg-white hover:bg-[#f8fafc] hover:border-[var(--border-strong)] flex items-center justify-center text-[#334155] cursor-pointer active:scale-[0.96] transition-colors duration-150"
+              >
+                <AnimatedArrowLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepStory(1)}
+                aria-label="Next customer story"
+                className="group size-9 rounded-lg border border-[var(--border-subtle)] bg-white hover:bg-[#f8fafc] hover:border-[var(--border-strong)] flex items-center justify-center text-[#334155] cursor-pointer active:scale-[0.96] transition-colors duration-150"
+              >
+                <AnimatedArrowRight className="size-4" />
+              </button>
+            </div>
+          </div>
         </div>
+
+        {/* Fixed-height spotlight card prevents any layout shift when switching tabs */}
+        <article className="rounded-xl border border-[var(--border-subtle)] bg-[#f8fafc] overflow-hidden grid grid-cols-1 lg:grid-cols-[400px_1fr] [contain:layout_style]">
+          <div className="border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)]">
+            <ImagePlaceholder
+              key={active.id}
+              aspectClass="aspect-[4/3] lg:aspect-auto lg:h-[320px]"
+              framed={false}
+              src={active.imageSrc}
+              alt={active.imageAlt}
+              label={active.imageLabel}
+              dimensions="800 × 600 px"
+            />
+          </div>
+
+          <div className="p-6 sm:p-8 lg:p-10 h-[280px] sm:h-[260px] lg:h-[320px] overflow-hidden relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.34, ease: EASE_EXPO_OUT }}
+                className="h-full flex flex-col justify-between"
+              >
+                <div>
+                  <Quote
+                    className="size-6 text-[#008744] mb-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <blockquote className="font-sans font-normal text-[16px] sm:text-[18px] leading-7 text-[#0f172a]">
+                    “{active.quote}”
+                  </blockquote>
+                </div>
+
+                <div className="pt-5 border-t border-[var(--border-subtle)] flex items-center gap-3.5 shrink-0">
+                  <div className="size-10 rounded-lg bg-[#ecfdf5] border border-[var(--border-accent-soft)] flex items-center justify-center shrink-0 font-display font-semibold text-[14px] leading-5 text-[#008744]">
+                    {active.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-display font-semibold text-[14px] leading-5 text-[#0f172a] truncate">
+                      {active.name}
+                    </div>
+                    <div className="font-sans font-normal text-[12px] leading-4 text-[#64748b] truncate">
+                      {active.role}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </article>
       </div>
     </section>
   );

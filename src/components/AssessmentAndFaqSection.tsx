@@ -1,58 +1,55 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useState } from "react";
+import { HelpCircle, MapPin, Video } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import {
+  AnimatedArrowRight,
+  AnimatedCalendarIcon,
+  AnimatedCheckIcon,
+} from "./AnimatedIcons";
 import { AssessmentModal, type AssessmentType } from "./AssessmentModal";
-import { BrandName } from "./BrandName";
 import { CornerPixelPattern } from "./CornerPixelPattern";
+import { FadeReveal, TextReveal } from "./MotionPrimitives";
+import { SectionDivider } from "./SectionDivider";
 
 interface FaqItem {
   question: string;
-  answer: ReactNode;
+  answer: string;
 }
 
 const ONSITE_ITEMS: ReadonlyArray<string> = [
-  "Complete venue layout & zone mapping",
-  "Walk-in, billing & loyalty program walkthrough",
-  "Tailored virtual management rollout plan",
+  "Full floorplan & zone mapping on site",
+  "Live staff walkthrough at your counter",
+  "Tailored launch timeline for your venue",
 ];
 
 const REMOTE_ITEMS: ReadonlyArray<string> = [
-  "30-minute 1-on-1 SaaS platform walkthrough",
-  "Pricing, loyalty & revenue analytics setup",
-  "Clear migration plan from registers or sheets",
+  "30-minute live platform walkthrough",
+  "Pricing tiers & migration plan review",
+  "Q&A tailored to your daily operations",
 ];
 
 const FAQ_ITEMS: ReadonlyArray<FaqItem> = [
   {
-    question: "What types of venues can run on BookMyZone?",
-    answer: (
-      <>
-        Created by <strong className="font-semibold text-[#0f172a]">The Velnix</strong>,{" "}
-        <BrandName /> is built for gaming cafes, multi-zone game zones, pool
-        and snooker halls, box cricket turfs, and indoor/outdoor sports courts.
-      </>
-    ),
-  },
-  {
-    question: "How does it handle walk-in customers alongside online booking?",
+    question: "How quickly can a venue go live?",
     answer:
-      "Online reservations and front-desk walk-ins share the same live calendar, preventing double-bookings while letting staff extend time, switch bays, or take payments in seconds.",
+      "Most single-location venues configure bays, pricing rules, and staff logins in under a day with guided onboarding from The Velnix.",
   },
   {
-    question: "Does it include customer management, analytics, and loyalty?",
+    question: "Can we manage multiple branches from one login?",
     answer:
-      "Yes. You get centralized guest profiles, visit history, wallet credits, tiered loyalty rewards, and daily or zone-level revenue analytics inside one virtual business dashboard.",
+      "Yes. Owners can switch across locations, compare shift revenue side by side, and manage role permissions centrally.",
   },
   {
-    question: "How does maintenance tracking work inside the platform?",
-    answer: (
-      <>
-        Operators can place any gaming rig, pool table, or box cricket turf on
-        maintenance hold, log service notes, and automatically pause online
-        bookings until it returns to active status.
-      </>
-    ),
+    question: "What happens if a station or turf needs repair mid-day?",
+    answer:
+      "Flagging any unit as under maintenance immediately removes it from online booking availability until your team marks it active again.",
+  },
+  {
+    question: "Do guests need to install an app to book?",
+    answer:
+      "No. Players book and pay directly through a fast mobile web link and receive an instant QR pass for front-desk check-in.",
   },
 ];
 
@@ -66,192 +63,180 @@ export function AssessmentAndFaqSection() {
   };
 
   return (
-    <section
-      id="assessment"
-      className="scroll-mt-[72px] lg:scroll-mt-20 bg-[#f8fafc] border-b border-[#e2e8f0]"
-    >
-      <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
-        <div className="max-w-[768px] mx-auto text-center mb-12">
-          <h2 className="max-w-[710px] mx-auto font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] lg:leading-10 tracking-[-0.02em] text-[#0f172a] mb-4">
-            See how BookMyZone digitizes your entire venue
-          </h2>
-          <p className="max-w-[660px] mx-auto font-normal text-[15px] lg:text-[16px] leading-6 text-[#475569]">
-            Whether you operate a gaming cafe, multi-format game zone, pool
-            hall, or box cricket turf, The Velnix team walks you through setting
-            up walk-ins, online booking, customer management, analytics,
-            maintenance, and loyalty on <BrandName />.
+    <section className="bg-[#f8fafc]">
+      {/* Assessment Band */}
+      <div
+        id="assessment"
+        className="scroll-mt-[72px] lg:scroll-mt-20 max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24"
+      >
+        <div className="max-w-[680px] mx-auto text-center mb-12">
+          <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
+            05 — GET STARTED
+          </p>
+
+          <TextReveal
+            as="h2"
+            text="Ready to see BookMyZone live?"
+            className="font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#0f172a] mb-3"
+          />
+
+          <p className="font-sans text-[15px] lg:text-[16px] leading-6 text-[#475569]">
+            Schedule a guided session with The Velnix team—either at your venue
+            or over a quick video call.
           </p>
         </div>
 
-        <div className="max-w-[1024px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
-          {/* Card 1: In-Person Venue Tour & Setup */}
-          <article className="relative overflow-hidden bg-white border border-[#008744] shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-6 sm:p-8 flex flex-col justify-between h-full">
-            <CornerPixelPattern />
+        <div className="max-w-[960px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Card 1: In-Person Venue Tour */}
+          <FadeReveal delay={0.04} className="h-full">
+            <article className="relative h-full rounded-xl overflow-hidden bg-white border border-[var(--border-accent)] shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_32px_rgba(0,135,68,0.08)] transition-shadow duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between">
+              <CornerPixelPattern />
+              <div className="relative z-10 p-6 sm:p-8">
+                <div className="inline-flex items-center gap-1.5 font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#008744] mb-4">
+                  <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>ON-SITE · FREE</span>
+                </div>
 
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 bg-[#ecfdf5] border border-[#d1fae5] px-3 py-1 w-fit mb-5">
-                <img
-                  src="/assets/pricing-onsite-badge.svg"
-                  alt=""
-                  className="size-3 shrink-0"
-                />
-                <span className="font-sans font-medium text-[12px] leading-4 tracking-normal text-[#008744]">
-                  Free · On-site
-                </span>
+                <h3 className="font-display font-semibold text-[22px] leading-7 tracking-[-0.015em] text-[#0f172a] mb-2">
+                  In-person venue tour
+                </h3>
+
+                <p className="font-sans text-[14px] leading-6 text-[#475569]">
+                  Our onboarding team visits your floor to map zones, configure
+                  rules, and demo the workflow with your staff.
+                </p>
               </div>
 
-              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] leading-8 tracking-[-0.015em] text-[#0f172a] mb-3">
-                In-person venue tour &amp; setup
-              </h3>
+              <div className="relative z-10 px-6 sm:px-8 py-6 border-t border-[var(--border-subtle)] bg-[#fcfdfd] flex flex-col gap-6">
+                <ul className="flex flex-col gap-3">
+                  {ONSITE_ITEMS.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <AnimatedCheckIcon
+                        active
+                        className="size-4 text-[#008744]"
+                      />
+                      <span className="font-sans text-[14px] leading-5 text-[#334155]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="font-normal text-[14px] leading-6 text-[#475569] mb-6">
-                The Velnix team visits your space to map zones, tables, or
-                turfs, configure walk-in and online booking rules, and
-                demonstrate <BrandName /> live for your staff.
-              </p>
+                <button
+                  type="button"
+                  onClick={() => openModal("in-person")}
+                  className="group w-full h-11 rounded-lg bg-[#008744] hover:bg-[#007339] active:scale-[0.98] border border-[var(--border-accent)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] inline-flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 cursor-pointer transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
+                >
+                  <AnimatedCalendarIcon className="size-4" />
+                  <span>Book In-Person Tour</span>
+                  <AnimatedArrowRight className="size-3.5" />
+                </button>
+              </div>
+            </article>
+          </FadeReveal>
 
-              <ul className="border-t border-[#f1f5f9] pt-5 mb-7 flex flex-col gap-3">
-                {ONSITE_ITEMS.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <img
-                      src="/assets/check-circle.svg"
-                      alt=""
-                      className="size-4 shrink-0"
-                    />
-                    <span className="font-normal text-[14px] leading-5 text-[#475569]">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Card 2: Remote SaaS Demo */}
+          <FadeReveal delay={0.12} className="h-full">
+            <article className="relative h-full rounded-xl overflow-hidden bg-white border border-[var(--border-subtle)] hover:border-[var(--border-strong)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between">
+              <CornerPixelPattern />
+              <div className="relative z-10 p-6 sm:p-8">
+                <div className="inline-flex items-center gap-1.5 font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#64748b] mb-4">
+                  <Video className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>REMOTE · 30 MIN</span>
+                </div>
 
-            <button
-              type="button"
-              onClick={() => openModal("in-person")}
-              className="relative z-10 w-full h-12 bg-[#008744] hover:bg-[#007339] active:scale-[0.98] border border-[#008744] shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 cursor-pointer transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
-            >
-              <img
-                src="/assets/pricing-calendar.svg"
-                alt=""
-                className="w-[14px] h-[15px] shrink-0"
-              />
-              <span>Book In-Person Tour</span>
-              <img
-                src="/assets/pricing-arrow-right.svg"
-                alt=""
-                className="size-3 shrink-0"
-              />
-            </button>
-          </article>
+                <h3 className="font-display font-semibold text-[22px] leading-7 tracking-[-0.015em] text-[#0f172a] mb-2">
+                  Remote SaaS demo
+                </h3>
 
-          {/* Card 2: Remote SaaS Demo & Strategy Call */}
-          <article className="relative overflow-hidden bg-white border border-[#e2e8f0] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 sm:p-8 flex flex-col justify-between h-full">
-            <CornerPixelPattern />
-
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 bg-[#f8fafc] border border-[#e2e8f0] px-3 py-1 w-fit mb-5">
-                <img
-                  src="/assets/pricing-remote-badge.svg"
-                  alt=""
-                  className="w-3 h-[10px] shrink-0"
-                />
-                <span className="font-sans font-medium text-[12px] leading-4 tracking-normal text-[#475569]">
-                  Free · Remote online
-                </span>
+                <p className="font-sans text-[14px] leading-6 text-[#475569]">
+                  Join a focused 30-minute video call to explore the live
+                  dashboard and plan a smooth rollout.
+                </p>
               </div>
 
-              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] leading-8 tracking-[-0.015em] text-[#0f172a] mb-3">
-                Remote SaaS demo &amp; strategy call
-              </h3>
+              <div className="relative z-10 px-6 sm:px-8 py-6 border-t border-[var(--border-subtle)] bg-[#fcfdfd] flex flex-col gap-6">
+                <ul className="flex flex-col gap-3">
+                  {REMOTE_ITEMS.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <AnimatedCheckIcon
+                        active
+                        className="size-4 text-[#008744]"
+                      />
+                      <span className="font-sans text-[14px] leading-5 text-[#334155]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="font-normal text-[14px] leading-6 text-[#475569] mb-6">
-                Join a live video walkthrough with The Velnix to review online
-                booking, customer management, revenue analytics, maintenance
-                tracking, and loyalty setup for your business.
-              </p>
-
-              <ul className="border-t border-[#f1f5f9] pt-5 mb-7 flex flex-col gap-3">
-                {REMOTE_ITEMS.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <img
-                      src="/assets/check-circle.svg"
-                      alt=""
-                      className="size-4 shrink-0"
-                    />
-                    <span className="font-normal text-[14px] leading-5 text-[#475569] tabular-nums">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => openModal("remote")}
-              className="relative z-10 w-full h-12 bg-[#0f172a] hover:bg-[#1e293b] active:scale-[0.98] border border-[#0f172a] shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 cursor-pointer transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
-            >
-              <img
-                src="/assets/pricing-video.svg"
-                alt=""
-                className="w-[15px] h-3 shrink-0"
-              />
-              <span>Schedule Demo Call</span>
-              <img
-                src="/assets/pricing-arrow-right.svg"
-                alt=""
-                className="size-3 shrink-0"
-              />
-            </button>
-          </article>
+                <button
+                  type="button"
+                  onClick={() => openModal("remote")}
+                  className="group w-full h-11 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] active:scale-[0.98] border border-[#0f172a] shadow-[0_1px_2px_rgba(0,0,0,0.05)] inline-flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 cursor-pointer transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
+                >
+                  <Video className="size-4 shrink-0" aria-hidden="true" />
+                  <span>Schedule Demo Call</span>
+                  <AnimatedArrowRight className="size-3.5" />
+                </button>
+              </div>
+            </article>
+          </FadeReveal>
         </div>
+      </div>
 
-        {/* FAQ Block */}
-        <div
-          id="faq"
-          className="scroll-mt-24 max-w-[1024px] mx-auto border-t border-[#e2e8f0] pt-10"
-        >
-          <div className="mb-7">
-            <h3 className="font-display font-semibold text-[20px] leading-7 tracking-[-0.015em] text-[#0f172a] mb-1">
-              Frequently asked questions
-            </h3>
-            <p className="font-normal text-[14px] leading-5 text-[#64748b]">
-              Key details on onboarding, virtual management features, and
-              supported venues.
+      {/* Full-bleed horizontal rule meeting both viewport ends */}
+      <SectionDivider />
+
+      {/* FAQ Band */}
+      <div
+        id="faq"
+        className="scroll-mt-[72px] lg:scroll-mt-20 max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-20"
+      >
+        <div className="max-w-[960px] mx-auto">
+          <div className="mb-8">
+            <TextReveal
+              as="h3"
+              text="Common questions"
+              className="font-display font-semibold text-[22px] leading-7 tracking-[-0.015em] text-[#0f172a] mb-1.5"
+            />
+            <p className="font-sans text-[14px] leading-5 text-[#64748b]">
+              Practical details on rollout, multi-branch control, and guest
+              booking.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {FAQ_ITEMS.map((faq) => (
-              <article
-                key={faq.question}
-                className="bg-white border border-[#e2e8f0] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 h-full"
-              >
-                <div className="flex items-start gap-3 mb-2">
-                  <span className="size-6 bg-[#ecfdf5] text-[#008744] font-display font-semibold text-[12px] leading-none flex items-center justify-center shrink-0 mt-[1px]">
-                    ?
-                  </span>
-                  <h4 className="font-display font-semibold text-[15px] leading-[22px] text-[#0f172a]">
-                    {faq.question}
-                  </h4>
-                </div>
-                <p className="pl-9 font-normal text-[13px] leading-5 text-[#475569] tabular-nums">
-                  {faq.answer}
-                </p>
-              </article>
+            {FAQ_ITEMS.map((faq, idx) => (
+              <FadeReveal key={faq.question} delay={idx * 0.06} className="h-full">
+                <article className="group h-full rounded-xl bg-white border border-[var(--border-subtle)] hover:border-[var(--border-strong)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 flex flex-col gap-3 transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                  <div className="flex items-start gap-3">
+                    <div className="size-8 rounded-lg bg-[#ecfdf5] border border-[var(--border-accent-soft)] text-[#008744] flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover:scale-105">
+                      <HelpCircle className="size-4" aria-hidden="true" />
+                    </div>
+                    <h4 className="font-display font-semibold text-[15px] leading-[22px] text-[#0f172a]">
+                      {faq.question}
+                    </h4>
+                  </div>
+                  <p className="pl-11 font-sans text-[13px] leading-5 text-[#475569]">
+                    {faq.answer}
+                  </p>
+                </article>
+              </FadeReveal>
             ))}
           </div>
         </div>
       </div>
 
-      {modalOpen && (
-        <AssessmentModal
-          key={modalType}
-          initialType={modalType}
-          onClose={() => setModalOpen(false)}
-        />
-      )}
+      <AnimatePresence>
+        {modalOpen && (
+          <AssessmentModal
+            key={modalType}
+            initialType={modalType}
+            onClose={() => setModalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
