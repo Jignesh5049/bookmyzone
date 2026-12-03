@@ -200,10 +200,11 @@ export function AnimatedCounter({
     return () => window.cancelAnimationFrame(rafId);
   }, [value, duration]);
 
+  const locale = prefix === "₹" ? "en-IN" : "en-US";
   const formatted =
     decimals > 0
       ? displayValue.toFixed(decimals)
-      : Math.round(displayValue).toLocaleString("en-US");
+      : Math.round(displayValue).toLocaleString(locale);
 
   return (
     <span className={`tabular-nums ${className}`.trim()}>

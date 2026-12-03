@@ -178,40 +178,32 @@ export function AnimatedCalendarIcon({ className = "size-4" }: IconProps) {
 
 export function AnimatedMenuIcon({
   open,
-  className = "size-[18px]",
+  className = "size-5",
 }: {
   open: boolean;
   className?: string;
 }) {
   return (
-    <svg
+    <span
       aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      className={`shrink-0 ${className}`.trim()}
+      className={`relative inline-flex items-center justify-center shrink-0 ${className}`.trim()}
     >
-      <motion.path
-        d="M3.5 5.5h13"
-        animate={open ? { y: 4.5, rotate: 45 } : { y: 0, rotate: 0 }}
+      <motion.span
+        className="absolute h-[1.75px] w-4 rounded-full bg-current"
+        animate={open ? { y: 0, rotate: 45 } : { y: -5, rotate: 0 }}
         transition={{ duration: 0.28, ease: EASE_EXPO_OUT }}
-        style={{ originX: "10px", originY: "5.5px" }}
       />
-      <motion.path
-        d="M3.5 10h13"
-        animate={open ? { opacity: 0, scaleX: 0.3 } : { opacity: 1, scaleX: 1 }}
-        transition={{ duration: 0.2, ease: EASE_QUINT_OUT }}
-        style={{ originX: "10px", originY: "10px" }}
+      <motion.span
+        className="absolute h-[1.75px] w-4 rounded-full bg-current"
+        animate={open ? { opacity: 0, scaleX: 0.2 } : { opacity: 1, scaleX: 1 }}
+        transition={{ duration: 0.18, ease: EASE_QUINT_OUT }}
       />
-      <motion.path
-        d="M3.5 14.5h13"
-        animate={open ? { y: -4.5, rotate: -45 } : { y: 0, rotate: 0 }}
+      <motion.span
+        className="absolute h-[1.75px] w-4 rounded-full bg-current"
+        animate={open ? { y: 0, rotate: -45 } : { y: 5, rotate: 0 }}
         transition={{ duration: 0.28, ease: EASE_EXPO_OUT }}
-        style={{ originX: "10px", originY: "14.5px" }}
       />
-    </svg>
+    </span>
   );
 }
 

@@ -80,15 +80,18 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       if (!anchor) return;
 
       const rawHref = anchor.getAttribute("href");
-      if (!rawHref) return;
+      if (!rawHref || !rawHref.includes("#")) return;
 
-      const isSamePageHash =
-        rawHref.startsWith("#") ||
-        (rawHref.startsWith("/#") && window.location.pathname === "/");
-      if (!isSamePageHash) return;
+      const parsedUrl = new URL(anchor.href, window.location.href);
+      if (
+        parsedUrl.origin !== window.location.origin ||
+        parsedUrl.pathname !== window.location.pathname ||
+        !parsedUrl.hash
+      ) {
+        return;
+      }
 
-      const hash = rawHref.startsWith("/#") ? rawHref.slice(1) : rawHref;
-      const id = hash.slice(1);
+      const id = parsedUrl.hash.slice(1);
       if (!id) return;
 
       const el = document.getElementById(id);
@@ -100,7 +103,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         duration: 1.15,
         easing: LENIS_EASING,
       });
-      window.history.pushState(null, "", hash);
+      window.history.pushState(null, "", parsedUrl.hash);
     };
 
     document.addEventListener("click", handleAnchorClick);
