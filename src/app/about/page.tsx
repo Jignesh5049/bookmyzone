@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import {
-  AnimatedArrowLeft,
-  AnimatedArrowRight,
   AnimatedCalendarIcon,
   AnimatedCheckIcon,
   AnimatedGamepadIcon,
@@ -14,6 +11,10 @@ import { BackToTopButton } from "@/components/BackToTopButton";
 import { BrandName } from "@/components/BrandName";
 import { CornerPixelPattern } from "@/components/CornerPixelPattern";
 import { Footer } from "@/components/Footer";
+import {
+  HERO_SECTION_BG_STYLE,
+  HeroPixelBackground,
+} from "@/components/HeroPixelBackground";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { FadeReveal, TextReveal } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
@@ -82,26 +83,22 @@ const VELNIX_POINTS: ReadonlyArray<string> = [
 ];
 
 interface OnboardingStep {
-  step: string;
   title: string;
   description: string;
 }
 
 const ONBOARDING_STEPS: ReadonlyArray<OnboardingStep> = [
   {
-    step: "01",
     title: "Map bays, tables & turfs",
     description:
       "Model your physical zones, hourly rates, and peak-hour buffers cleanly inside the dashboard.",
   },
   {
-    step: "02",
     title: "Turn on bookings & loyalty",
     description:
       "Enable online guest slots, front-desk walk-in billing, reward tiers, and maintenance holds.",
   },
   {
-    step: "03",
     title: "Operate virtually every day",
     description:
       "Track live sessions, station upkeep, and shift revenue from anywhere without spreadsheets.",
@@ -114,46 +111,12 @@ export default function AboutPage() {
       <Navbar />
 
       <main className="flex-1 bg-white w-full">
-        {/* Breadcrumb Strip */}
-        <div className="bg-[#f8fafc]">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 font-sans text-[13px] leading-5 text-[#64748b]"
-            >
-              <Link
-                href="/"
-                className="hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
-              >
-                Home
-              </Link>
-              <ChevronRight className="size-3.5 text-[#94a3b8]" aria-hidden="true" />
-              <span className="font-medium text-[#0f172a]">About</span>
-            </nav>
-
-            <Link
-              href="/"
-              className="group inline-flex items-center gap-1.5 font-sans text-[13px] leading-5 font-medium text-[#334155] hover:text-[#008744] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
-            >
-              <AnimatedArrowLeft className="size-3.5" />
-              <span>Back to Home</span>
-            </Link>
-          </div>
-        </div>
-
-        <SectionDivider />
-
-        {/* Section 1 — Overview & Platform Summary */}
-        <section className="bg-[#f8fafc]">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-20">
+        {/* Overview & Platform Summary */}
+        <section className="relative overflow-hidden" style={HERO_SECTION_BG_STYLE}>
+          <HeroPixelBackground />
+          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-10 lg:gap-12 items-start mb-12">
               <div>
-                <FadeReveal immediate delay={0.04} yOffset={10}>
-                  <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-4">
-                    ABOUT <span className="text-[#0F172A]">BOOKMY</span>ZONE · BY THE VELNIX
-                  </p>
-                </FadeReveal>
-
                 <TextReveal
                   immediate
                   as="h1"
@@ -212,13 +175,10 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* Section 2 — Venues We Manage */}
+        {/* Venues We Manage */}
         <section className="bg-white py-16 md:py-20">
           <div className="max-w-[1280px] mx-auto px-4 md:px-8">
             <div className="max-w-[640px] mb-10">
-              <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-                01 — SUPPORTED SPACES
-              </p>
               <TextReveal
                 as="h2"
                 className="font-display font-semibold text-[28px] md:text-[32px] leading-[1.2] tracking-[-0.02em] text-[#0f172a]"
@@ -261,7 +221,7 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* Section 3 — Operations & The Velnix */}
+        {/* Operations & The Velnix */}
         <section className="bg-[#f8fafc] py-16 md:py-20">
           <div className="max-w-[1280px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <FadeReveal delay={0.04} className="h-full">
@@ -322,13 +282,10 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* Section 4 — Onboarding Steps */}
+        {/* Onboarding Steps */}
         <section className="bg-white py-16 md:py-20">
           <div className="max-w-[1280px] mx-auto px-4 md:px-8">
             <div className="max-w-[640px] mb-10">
-              <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.14em] uppercase text-[#008744] mb-3">
-                02 — HOW ROLLOUT WORKS
-              </p>
               <TextReveal
                 as="h2"
                 text="From floorplan to live operations"
@@ -338,12 +295,12 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {ONBOARDING_STEPS.map((item, idx) => (
-                <FadeReveal key={item.step} delay={idx * 0.08} className="h-full">
+                <FadeReveal key={item.title} delay={idx * 0.08} className="h-full">
                   <div className="relative overflow-hidden h-full rounded-xl bg-white border border-[var(--border-subtle)] p-7">
                     <CornerPixelPattern />
                     <div className="relative z-10">
-                      <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#008744] mb-4 tabular-nums">
-                        STEP {item.step} / 03
+                      <p className="font-mono font-semibold text-[11px] leading-4 tracking-[0.12em] uppercase text-[#008744] mb-4">
+                        Step {idx + 1}
                       </p>
                       <h3 className="font-display font-semibold text-[18px] leading-6 text-[#0f172a] mb-2">
                         {item.title}
@@ -361,7 +318,7 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* Section 5 — Dark Bottom CTA Band */}
+        {/* Dark Bottom CTA Band */}
         <section className="bg-white py-16 md:py-20">
           <div className="max-w-[1280px] mx-auto px-4 md:px-8">
             <FadeReveal>
@@ -378,19 +335,17 @@ export default function AboutPage() {
 
                 <div className="flex flex-wrap items-center gap-3.5 shrink-0">
                   <Link
-                    href="/#assessment"
+                    href="/pricing"
                     className="group h-11 px-5 rounded-lg bg-[#008744] hover:bg-[#007339] active:scale-[0.98] border border-[var(--border-accent)] inline-flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00e676]"
                   >
                     <AnimatedCalendarIcon className="size-4" />
                     <span>Schedule Venue Demo</span>
-                    <AnimatedArrowRight className="size-3.5" />
                   </Link>
 
                   <Link
                     href="/"
                     className="group h-11 px-5 rounded-lg bg-transparent hover:bg-white/5 border border-[var(--border-dark-strong)] inline-flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 whitespace-nowrap transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00e676]"
                   >
-                    <AnimatedArrowLeft className="size-3.5" />
                     <span>Back to Home</span>
                   </Link>
                 </div>
