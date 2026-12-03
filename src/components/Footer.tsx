@@ -9,24 +9,27 @@ interface FooterLink {
   href: string;
 }
 
-const PRODUCT_LINKS: ReadonlyArray<FooterLink> = [
-  { label: "Product Walkthrough", href: "/#product" },
-  { label: "Unified Bookings", href: "/#product" },
-  { label: "Live Floor & Maintenance", href: "/#product" },
-  { label: "Revenue & Loyalty CRM", href: "/#product" },
-];
-
-const VENUE_LINKS: ReadonlyArray<FooterLink> = [
-  { label: "Supported Venues", href: "/#venues" },
-  { label: "Operator Stories", href: "/#stories" },
-  { label: "Pricing & Demo", href: "/#assessment" },
-  { label: "FAQ", href: "/#faq" },
-];
-
-const COMPANY_LINKS: ReadonlyArray<FooterLink> = [
+const PAGES_LINKS: ReadonlyArray<FooterLink> = [
+  { label: "Home", href: "/" },
+  { label: "Product", href: "/product" },
+  { label: "Venues", href: "/venues" },
+  { label: "Stories", href: "/stories" },
+  { label: "Pricing & Demo", href: "/pricing" },
   { label: "About", href: "/about" },
-  { label: "Schedule Demo Call", href: "/#assessment" },
-  { label: "Book In-Person Tour", href: "/#assessment" },
+];
+
+const PLATFORM_LINKS: ReadonlyArray<FooterLink> = [
+  { label: "Unified Bookings", href: "/product#product" },
+  { label: "Live Floor & Holds", href: "/product#capabilities" },
+  { label: "Revenue Analytics", href: "/product#capabilities" },
+  { label: "Guest CRM & Loyalty", href: "/product#capabilities" },
+];
+
+const GET_STARTED_LINKS: ReadonlyArray<FooterLink> = [
+  { label: "Pricing Plans", href: "/pricing" },
+  { label: "In-Person Venue Tour", href: "/pricing#assessment" },
+  { label: "Remote SaaS Demo", href: "/pricing#assessment" },
+  { label: "Common Questions", href: "/pricing#faq" },
 ];
 
 export function Footer() {
@@ -66,10 +69,10 @@ export function Footer() {
 
           <div>
             <h3 className="font-display font-semibold text-[14px] leading-5 text-[#0f172a] mb-4">
-              Product
+              Pages
             </h3>
             <ul className="flex flex-col gap-3">
-              {PRODUCT_LINKS.map((link) => (
+              {PAGES_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -84,10 +87,10 @@ export function Footer() {
 
           <div>
             <h3 className="font-display font-semibold text-[14px] leading-5 text-[#0f172a] mb-4">
-              Venues &amp; Stories
+              Platform
             </h3>
             <ul className="flex flex-col gap-3">
-              {VENUE_LINKS.map((link) => (
+              {PLATFORM_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -102,10 +105,10 @@ export function Footer() {
 
           <div>
             <h3 className="font-display font-semibold text-[14px] leading-5 text-[#0f172a] mb-4">
-              Company
+              Get Started
             </h3>
             <ul className="flex flex-col gap-3">
-              {COMPANY_LINKS.map((link) => (
+              {GET_STARTED_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -131,19 +134,19 @@ export function Footer() {
         </p>
         <div className="flex items-center gap-6">
           <Link
-            href="/#faq"
+            href="/pricing#faq"
             className="hover:text-[#0f172a] transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             Privacy Policy
           </Link>
           <Link
-            href="/#faq"
+            href="/pricing#faq"
             className="hover:text-[#0f172a] transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             Terms of Service
           </Link>
           <Link
-            href="/#assessment"
+            href="/pricing#assessment"
             className="hover:text-[#0f172a] transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             Security
