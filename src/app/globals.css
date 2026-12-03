@@ -1,16 +1,61 @@
 @import "tailwindcss";
 
+:root {
+  --radius-surface: 12px;
+  --radius-control: 8px;
+  --radius-badge: 6px;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-accent: #008744;
+  --border-accent-soft: #bbf7d0;
+  --border-dark-subtle: #1e293b;
+  --border-dark-strong: #334155;
+}
+
 @theme inline {
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-plus-jakarta-sans), sans-serif;
   --font-brand: var(--font-jersey-10), sans-serif;
-}
 
-html {
-  scroll-behavior: smooth;
+  --radius-surface: var(--radius-surface);
+  --radius-control: var(--radius-control);
+  --radius-badge: var(--radius-badge);
 }
 
 body {
   background-color: #ffffff;
   color: #0f172a;
+}
+
+.bg-placeholder-grid {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes lazy-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-lazy-shimmer {
+  animation: lazy-shimmer 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lazy-shimmer {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

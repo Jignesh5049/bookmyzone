@@ -18,11 +18,15 @@ const CORNER_FILLED_CELLS = new Set([
   "6-6",
 ]);
 
-export function CornerPixelPattern() {
+interface CornerPixelPatternProps {
+  className?: string;
+}
+
+export function CornerPixelPattern({ className = "" }: CornerPixelPatternProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none select-none absolute top-0 right-0 size-[112px] grid grid-cols-7 grid-rows-7"
+      className={`pointer-events-none select-none absolute top-0 right-0 size-[112px] grid grid-cols-7 grid-rows-7 ${className}`.trim()}
     >
       {Array.from({ length: 49 }).map((_, index) => {
         const row = Math.floor(index / 7);
