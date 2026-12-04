@@ -19,8 +19,6 @@ interface NavItem {
 const NAV_ITEMS: ReadonlyArray<NavItem> = [
   { label: "Home", href: "/" },
   { label: "Product", href: "/product" },
-  { label: "Venues", href: "/venues" },
-  { label: "Stories", href: "/stories" },
   { label: "Pricing & Demo", href: "/pricing" },
   { label: "About", href: "/about" },
 ];

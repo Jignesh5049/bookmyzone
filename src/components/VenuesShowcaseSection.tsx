@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   AnimatedGamepadIcon,
   AnimatedHeadsetIcon,
@@ -53,36 +52,19 @@ const VENUE_CARDS: ReadonlyArray<VenueCard> = [
   },
 ];
 
-interface VenuesShowcaseSectionProps {
-  showExploreLink?: boolean;
-}
-
-export function VenuesShowcaseSection({
-  showExploreLink = true,
-}: VenuesShowcaseSectionProps) {
+export function VenuesShowcaseSection() {
   return (
     <section
       id="venues"
       className="scroll-mt-[72px] lg:scroll-mt-20 bg-white"
     >
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-16 lg:py-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <div className="max-w-[640px]">
-            <TextReveal
-              as="h2"
-              text="One system across gaming and sports spaces."
-              className="font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#0f172a]"
-            />
-          </div>
-
-          {showExploreLink && (
-            <Link
-              href="/venues"
-              className="group inline-flex items-center gap-2 font-sans font-semibold text-[14px] leading-5 text-[#008744] hover:text-[#007339] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008744]"
-            >
-              <span>Explore all venue formats</span>
-            </Link>
-          )}
+        <div className="max-w-[640px] mb-12">
+          <TextReveal
+            as="h2"
+            text="One system across gaming and sports spaces."
+            className="font-display font-semibold text-[28px] sm:text-[32px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] text-[#0f172a]"
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -12,8 +12,6 @@ interface FooterLink {
 const PAGES_LINKS: ReadonlyArray<FooterLink> = [
   { label: "Home", href: "/" },
   { label: "Product", href: "/product" },
-  { label: "Venues", href: "/venues" },
-  { label: "Stories", href: "/stories" },
   { label: "Pricing & Demo", href: "/pricing" },
   { label: "About", href: "/about" },
 ];

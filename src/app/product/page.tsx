@@ -152,12 +152,12 @@ export default function ProductPage() {
                     <span>Schedule a Demo</span>
                   </Link>
 
-                  <Link
-                    href="/venues"
+                  <a
+                    href="#capabilities"
                     className="group h-11 px-5 rounded-lg bg-white hover:bg-[#f1f5f9] active:scale-[0.98] border border-[var(--border-strong)] inline-flex items-center justify-center gap-2 text-[#1e293b] font-sans font-medium text-[14px] leading-5 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008744]"
                   >
-                    <span>Explore Supported Venues</span>
-                  </Link>
+                    <span>Explore Core Modules</span>
+                  </a>
                 </div>
               </FadeReveal>
             </div>
@@ -295,10 +295,10 @@ export default function ProductPage() {
                   </Link>
 
                   <Link
-                    href="/venues"
+                    href="/about"
                     className="group h-11 px-5 rounded-lg bg-transparent hover:bg-white/5 border border-[var(--border-dark-strong)] inline-flex items-center justify-center gap-2 text-white font-sans font-semibold text-[14px] leading-5 whitespace-nowrap transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00e676]"
                   >
-                    <span>Explore Venues</span>
+                    <span>About BookMyZone</span>
                   </Link>
                 </div>
               </div>

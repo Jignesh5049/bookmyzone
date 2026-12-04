@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -59,13 +58,7 @@ const TESTIMONIALS: ReadonlyArray<Testimonial> = [
   },
 ];
 
-interface TestimonialsSectionProps {
-  showAllLink?: boolean;
-}
-
-export function TestimonialsSection({
-  showAllLink = true,
-}: TestimonialsSectionProps) {
+export function TestimonialsSection() {
   const [activeId, setActiveId] = useState<string>(TESTIMONIALS[0].id);
   const activeIdx = Math.max(
     0,
@@ -205,17 +198,6 @@ export function TestimonialsSection({
             </AnimatePresence>
           </div>
         </article>
-
-        {showAllLink && (
-          <div className="mt-6 flex justify-end">
-            <Link
-              href="/stories"
-              className="group inline-flex items-center gap-2 font-sans font-semibold text-[14px] leading-5 text-[#008744] hover:text-[#007339] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008744]"
-            >
-              <span>Read full case studies</span>
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   );
